@@ -5,7 +5,7 @@ One-page news front page drawn entirely with the Python standard library.
 No Pillow, no external packages: the PNG is encoded by hand (zlib + struct)
 and every letter is drawn from a small 5x7 bitmap font defined below.
 
-Run:  python3 main.py        -> writes entry.png (1024x1024) next to main.py
+Run:  python3 main.py        -> writes entry.png (1024x1024) into $MAKEFUN_OUTPUT_DIR (default /output)
 """
 
 import os
@@ -707,7 +707,8 @@ def build():
 
 def main():
     cv = build()
-    out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "entry.png")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    out = os.path.join(out_dir, "entry.png")
     write_png(out, cv.pix, W, H)
     print("wrote %s (%d bytes)" % (out, os.path.getsize(out)))
 
